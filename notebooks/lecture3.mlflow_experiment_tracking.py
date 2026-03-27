@@ -23,8 +23,8 @@ if not is_databricks():
 
 mlflow.get_tracking_uri()
 # COMMAND ----------
-experiment = mlflow.set_experiment(experiment_name="/Shared/marvel-demo")
-mlflow.set_experiment_tags({"repository_name": "marvelousmlops/marvel-characters"})
+experiment = mlflow.set_experiment(experiment_name="/Shared/marvel-demo_cp")
+mlflow.set_experiment_tags({"repository_name": "cpenaloza/marvel-characters"})
 
 print(experiment)
 # COMMAND ----------
@@ -39,7 +39,7 @@ mlflow.get_experiment(experiment.experiment_id)
 # COMMAND ----------
 # search for experiment
 experiments = mlflow.search_experiments(
-    filter_string="tags.repository_name='marvelousmlops/marvel-characters'"
+    filter_string="tags.repository_name='cpenaloza/marvel-characters'"
 )
 print(experiments)
 
@@ -85,7 +85,7 @@ print(run_info["data"]["params"])
 # COMMAND ----------
 
 run_id = mlflow.search_runs(
-    experiment_names=["/Shared/marvel-demo"],
+    experiment_names=["/Shared/marvel-demo_cp"],
     filter_string="tags.git_sha='1234567890abcd'",
 ).run_id[0]
 run_info = mlflow.get_run(run_id=f"{run_id}").to_dictionary()
