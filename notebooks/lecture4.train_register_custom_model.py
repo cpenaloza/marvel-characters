@@ -66,3 +66,9 @@ unwraped_model.predict(context=None, model_input=X_test[0:1])
 
 loaded_pufunc_model.predict(X_test[0:1])
 # COMMAND ----------
+# another predict function with uri
+predictions = mlflow.models.predict(
+    f"models:/{pyfunc_model_name}@latest-model",
+    X_test[0:1]
+)
+# COMMAND ----------
