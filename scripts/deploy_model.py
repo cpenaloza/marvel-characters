@@ -39,7 +39,7 @@ logger.info("Loaded config file.")
 catalog_name = config.catalog_name
 schema_name = config.schema_name
 endpoint_name = f"marvel-characters-model-serving-{args.env}"
-endpoint_name = "marvel-character-model-serving"
+endpoint_name = "marvel-character-model-serving-cp"
 
 # Initialize Marvel Model Serving Manager
 model_serving = ModelServing(
